@@ -11,6 +11,25 @@ import Overlays from '../assets/screenshots/Overlays.png'
 import OverlayShowcase from '../assets/screenshots/OverlayShowcase.png'
 import StorageMetrics from '../assets/screenshots/StorageMetrics.png'
 import Calendar from '../assets/screenshots/Calendar.png'
+
+// Built as one string so the formatter cannot put a space before each comma.
+const integrations = [
+  ['Plex', 'https://www.plex.tv'],
+  ['Jellyfin', 'https://jellyfin.org'],
+  ['Emby', 'https://emby.media'],
+  ['Sonarr', 'https://sonarr.tv'],
+  ['Radarr', 'https://radarr.video'],
+  ['Sportarr', 'https://github.com/Sportarr/Sportarr'],
+  ['Tautulli', 'https://tautulli.com'],
+  ['Streamystats', 'https://github.com/fredrikburmester/streamystats'],
+  ['Tracearr', 'https://github.com/connorgallopo/Tracearr'],
+  ['Seerr', 'https://seerr.dev'],
+  ['Ombi', 'https://ombi.io'],
+].map(
+  ([name, href]) =>
+    `<a href="${href}" style="color:#f59e0b" target="_blank" rel="noopener noreferrer">${name}</a>`,
+)
+const integrationLinks = `${integrations.slice(0, -1).join(', ')}, and ${integrations.at(-1)}`
 ---
 
 <div class="py-[4rem]">
@@ -28,96 +47,7 @@ import Calendar from '../assets/screenshots/Calendar.png'
       <hr class="w-full h-2 my-4" />
 
       <p>
-        Utilize multiple parameters across
-        <a
-          href="https://www.plex.tv"
-          style="color:#f59e0b"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Plex
-        </a>
-        ,
-        <a
-          href="https://jellyfin.org"
-          style="color:#f59e0b"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Jellyfin
-        </a>
-        ,
-        <a
-          href="https://emby.media"
-          style="color:#f59e0b"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Emby
-        </a>
-        ,
-        <a
-          href="https://sonarr.tv"
-          style="color:#f59e0b"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Sonarr
-        </a>
-        ,
-        <a
-          href="https://radarr.video"
-          style="color:#f59e0b"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Radarr
-        </a>
-        ,
-        <a
-          href="https://github.com/Sportarr/Sportarr"
-          style="color:#f59e0b"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Sportarr
-        </a>
-        ,
-        <a
-          href="https://tautulli.com"
-          style="color:#f59e0b"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Tautulli
-        </a>
-        ,
-        <a
-          href="https://github.com/fredrikburmester/streamystats"
-          style="color:#f59e0b"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Streamystats
-        </a>
-        ,
-        <a
-          href="https://github.com/connorgallopo/Tracearr"
-          style="color:#f59e0b"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Tracearr
-        </a>
-        , and
-        <a
-          href="https://seerr.dev"
-          style="color:#f59e0b"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Seerr
-        </a>
+        Utilize multiple parameters across <span set:html={integrationLinks} />
         to find unwatched/unwanted media, and get rid of it.
       </p>
     </div>

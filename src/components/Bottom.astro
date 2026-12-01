@@ -198,8 +198,10 @@ import { Icon } from 'astro-icon/components'
           <div>
             <h3 class="font-bold text-lg mb-2">Download Client</h3>
             <p class="text-zinc-200 pr-4">
-              Delete the underlying files from your download client
-              (qBittorrent) when a collection is cleaned up.
+              When a collection deletes a movie through Radarr or a whole show
+              through Sonarr, Maintainerr can also remove the matching download
+              from qBittorrent or Transmission, optionally with its files, if it
+              meets the seeding rules at that point.
             </p>
           </div>
         </div>
@@ -217,8 +219,11 @@ import { Icon } from 'astro-icon/components'
             </style>
           </div>
           <div>
-            <h3 class="font-bold text-lg mb-2">Seerr Integration</h3>
-            <p class="text-zinc-200 pr-4">Auto clear requests from Seerr</p>
+            <h3 class="font-bold text-lg mb-2">Seerr and Ombi Integration</h3>
+            <p class="text-zinc-200 pr-4">
+              Optionally delete the matching requests in Seerr or Ombi when the
+              media is removed
+            </p>
           </div>
         </div>
         <div>
