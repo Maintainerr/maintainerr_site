@@ -68,9 +68,13 @@ const imageUrl = new URL(image, site).href
     </div>
     <script>
       // Self-hosted + bundled by Vite, deferred as an ES module (no
-      // third-party CDN round-trip). initFlowbite() wires up the carousel.
-      import { initFlowbite } from 'flowbite'
-      initFlowbite()
+      // third-party CDN round-trip). The pages use only the carousel and the
+      // mobile menu dropdown. Importing the components directly keeps the rest
+      // of Flowbite (and its load-time init of every component) out of the bundle.
+      import { initCarousels } from 'flowbite/lib/esm/components/carousel'
+      import { initDropdowns } from 'flowbite/lib/esm/components/dropdown'
+      initCarousels()
+      initDropdowns()
     </script>
   </body>
 </html>
