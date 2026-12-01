@@ -11,9 +11,63 @@ import Solution from '../components/Solution.astro'
 import Faq from '../components/Faq.astro'
 import Footer from '../components/Footer.astro'
 import background from '../assets/background.png'
+
+const site = Astro.site ?? new URL('https://maintainerr.info')
+const id = (fragment: string) => new URL(`/#${fragment}`, site).href
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': id('organization'),
+      name: 'Maintainerr',
+      url: site.href,
+      logo: new URL('/apple-touch-icon.png', site).href,
+      sameAs: [
+        'https://github.com/Maintainerr',
+        'https://hub.docker.com/u/maintainerr',
+        'https://opencollective.com/maintainerr',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': id('website'),
+      name: 'Maintainerr',
+      url: site.href,
+      inLanguage: 'en',
+      publisher: { '@id': id('organization') },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': id('software'),
+      name: 'Maintainerr',
+      description:
+        'Maintainerr is a free, open-source, self-hosted tool that removes unwatched or unwanted movies and shows from Plex, Jellyfin, and Emby using customizable rules.',
+      url: site.href,
+      image: new URL('/og-image.png', site).href,
+      applicationCategory: 'MultimediaApplication',
+      operatingSystem: 'Linux',
+      softwareRequirements:
+        'An environment that runs Linux containers, such as Docker, Podman or Kubernetes',
+      isAccessibleForFree: true,
+      license: 'https://github.com/Maintainerr/Maintainerr/blob/main/LICENSE',
+      softwareHelp: {
+        '@type': 'CreativeWork',
+        url: 'https://docs.maintainerr.info/',
+      },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': id('organization') },
+      sameAs: [
+        'https://github.com/Maintainerr/Maintainerr',
+        'https://hub.docker.com/r/maintainerr/maintainerr',
+      ],
+    },
+  ],
+}
 ---
 
-<Layout>
+<Layout jsonLd={jsonLd}>
   <div class="relative min-h-screen w-full">
     <!-- Background Image -->
     <Image
