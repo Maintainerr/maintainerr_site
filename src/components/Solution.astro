@@ -1,4 +1,6 @@
 ---
+import { pages } from '../content'
+
 // Live Discord stats fetched at build time (graceful fallback if unavailable).
 let online: number | null = null
 let members: number | null = null
@@ -26,6 +28,12 @@ try {
 }
 const fmt = (n: number | null) => (n == null ? null : n.toLocaleString('en-US'))
 const inviteUrl = 'https://discord.maintainerr.info/'
+
+// Built as one string so the formatter cannot put a space before each comma.
+const link = (href: string, label: string) =>
+  `<a href="${href}" class="text-amber-300 underline hover:text-amber-200">${label}</a>`
+const serverLinks = `${link(pages.plex.href, 'Plex')}, ${link(pages.jellyfin.href, 'Jellyfin')}, and ${link(pages.emby.href, 'Emby')}`
+const guideLink = link(pages.plexGuide.href, 'step-by-step guide for Plex')
 ---
 
 <!-- The box at the bottom for Installation Link and Docs-->
@@ -37,8 +45,9 @@ const inviteUrl = 'https://discord.maintainerr.info/'
           <span>Sound like the solution?</span>
         </h2>
         <p class="text-zinc-300 font-semibold pb-6">
-          Maintainerr works with Plex, Jellyfin, and Emby, and is easy to get up
-          and running with Docker. You can find instructions and tutorials in
+          Maintainerr works with <span set:html={serverLinks} />, and is easy to
+          get up and running with Docker. Follow the{' '}
+          <span set:html={guideLink} />, or find instructions and tutorials in
           our documentation. If you need help, feel free to reach out.
         </p>
         <div class="py-6 flex flex-wrap gap-4 justify-center md:justify-start">
