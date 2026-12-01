@@ -27,7 +27,7 @@ const integrations = [
   ['Ombi', 'https://ombi.io'],
 ].map(
   ([name, href]) =>
-    `<a href="${href}" style="color:#f59e0b" target="_blank" rel="noopener noreferrer">${name}</a>`,
+    `<a href="${href}" style="color:#f59e0b;text-decoration:underline" target="_blank" rel="noopener noreferrer">${name}</a>`,
 )
 const integrationLinks = `${integrations.slice(0, -1).join(', ')}, and ${integrations.at(-1)}`
 ---
