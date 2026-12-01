@@ -1,0 +1,25 @@
+# Maintainerr
+
+> Maintainerr is a free, open-source (MIT), self-hosted tool that finds and removes unwatched or unwanted movies and TV shows from Plex, Jellyfin, and Emby using rules you define. It runs as a Docker container (amd64 and arm64).
+
+Maintainerr gathers the media that matches your rules into a collection. Each collection has an action you choose: delete the files, unmonitor or delete the items in Radarr, Sonarr or Sportarr, change their quality profile, or do nothing. On scheduled runs, the collection handler considers items for deletion or unmonitoring after they have spent the configured number of days in the collection, which gives people time to watch them. A quality-profile change does not wait for those days. Maintainerr can delete the matching requests in Seerr or Ombi too.
+
+Rules can use data from Plex, Jellyfin, Emby, Radarr, Sonarr, Sportarr, Seerr, Ombi, Tautulli, Streamystats and Tracearr.
+
+## Docs
+
+- [Documentation](https://docs.maintainerr.info/): Setup and usage guide
+- [Installation](https://docs.maintainerr.info/installation/): Docker, Docker Compose, Podman (Quadlet) and Kubernetes
+- [Configuration](https://docs.maintainerr.info/configuration/): Connecting media servers, \*arr apps, request apps, download clients and watch-statistics services
+- [Rules](https://docs.maintainerr.info/rules/): How rules are built from properties and combined
+- [Collections](https://docs.maintainerr.info/collections/): How matched media is held and handled
+- [Overlays](https://docs.maintainerr.info/overlays/): "Leaving soon" style poster and title card overlays
+- [API](https://docs.maintainerr.info/api/): REST API reference
+
+## Project
+
+- [Source code](https://github.com/Maintainerr/Maintainerr): Code, issues and license
+- [Releases](https://github.com/Maintainerr/Maintainerr/releases): Release notes for each version
+- [Docker Hub](https://hub.docker.com/r/maintainerr/maintainerr): Container images
+- [Feature requests](https://features.maintainerr.info/): Suggest and vote on features
+- [Discord](https://discord.maintainerr.info/): Community help
