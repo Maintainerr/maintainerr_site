@@ -1,0 +1,253 @@
+---
+import ContentPage from '../layouts/ContentPage.astro'
+import { pages, text } from '../content'
+
+const docs = 'https://docs.maintainerr.info'
+---
+
+<ContentPage
+  title="Clean up your Plex library automatically - Maintainerr"
+  description="Free, self-hosted Maintainerr finds Plex movies and shows nobody watches, can list them in a Leaving soon row on Plex home, and deletes them after a countdown."
+>
+  <h1 class={text.h1}>Clean up your Plex library automatically</h1>
+  <p class={text.lead}>
+    Maintainerr is a free, open-source app you run on your own server. It checks
+    your Plex libraries against rules you set, such as "added more than 90 days
+    ago and never played", and gathers what matches in a collection. Each item
+    stays there for the number of days you choose, so there is still time to
+    watch it. Then Maintainerr deletes it, through Radarr or Sonarr if the rule
+    uses them, or through Plex.
+  </p>
+  <div class="flex flex-wrap gap-4 mb-2">
+    <a href={pages.plexGuide.href} class={text.button}>
+      Follow the step-by-step guide
+    </a>
+    <a
+      href={`${docs}/installation/`}
+      class={text.button}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Install Maintainerr
+    </a>
+  </div>
+
+  <h2 class={text.h2}>How it works with Plex</h2>
+  <ol class={text.ol}>
+    <li>
+      You sign in with a Plex admin account. Maintainerr asks plex.tv for the
+      servers on that account and connects to the one you pick, so there is no
+      address to type in. If you need a fixed address, Advanced Settings has a
+      manual override.
+    </li>
+    <li>
+      You write rules from what Plex records about each item: when it was added,
+      who watched it and when, its ratings, and the labels, collections,
+      playlists and watchlists it is in.
+    </li>
+    <li>
+      By default, Maintainerr runs the rules every 8 hours and puts the matches
+      in a collection, which also appears in that Plex library. Anything that
+      stops matching, for example because someone watched it, leaves the
+      collection on the next run.
+    </li>
+    <li>
+      By default every 12 hours, it deletes or unmonitors, as the rule's action
+      says, the items that have been in the collection for the number of days
+      you set. Deleting goes through the Radarr or Sonarr server the rule names,
+      or through Plex when the rule names none or that server does not track the
+      item. Unmonitoring needs Radarr or Sonarr.
+    </li>
+  </ol>
+  <p class={text.p}>
+    Running rules never deletes anything. An item only becomes eligible for
+    deletion or unmonitoring once its days in the collection are up, and new
+    rules default to 30 days. Something the collection run sees playing when it
+    starts waits for the next run, and a view takes an item out of the
+    collection at the next successful rule run. Both schedules can be changed
+    under Settings, Jobs.
+  </p>
+
+  <h2 class={text.h2}>Rules to start with</h2>
+  <p class={text.p}>
+    Each rule compares a value from Plex, or from an app you connect, with a
+    value you enter or with another value. Some common ones:
+  </p>
+  <ul class={text.ul}>
+    <li>
+      <span class={text.label}>
+        Movies added more than 90 days ago that nobody has played:
+      </span>
+      <code class={text.code}>Date added</code> Before 90 days, and{' '}
+      <code class={text.code}>Last view date</code> Does Not Exist. Plex moves
+      the last view date on any playback, and when an item is marked as played.
+    </li>
+    <li>
+      <span class={text.label}>Shows last watched more than a year ago:</span>
+      <code class={text.code}>Newest episode view date</code> Before 365 days.
+    </li>
+    <li>
+      <span class={text.label}>
+        Requests the person who asked for them has watched:
+      </span>
+      <code class={text.code}>Viewed by (username)</code> Contains (Exact list
+      match), with Seerr's{' '}
+      <code class={text.code}>
+        Requested by user (Jellyfin, Emby, Plex or local username)
+      </code>{' '}
+      as the second value.
+    </li>
+    <li>
+      <span class={text.label}>Leave out what you label keep in Plex:</span>
+      end the rule with a new section, Section Operator AND, and{' '}
+      <code class={text.code}>Labels</code> Not Contains (Exact list match)
+      keep. That filters this rule's matches. To protect an item from every
+      collection, including items added by hand, exclude it instead.
+    </li>
+  </ul>
+  <p class={text.p}>
+    The{' '}
+    <a
+      href={`${docs}/rules/`}
+      class={text.link}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      rules documentation
+    </a>{' '}
+    explains how rules and sections combine, and the{' '}
+    <a
+      href={`${docs}/glossary/`}
+      class={text.link}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      glossary
+    </a>{' '}
+    lists every value.
+  </p>
+
+  <h2 class={text.h2}>Show people what is leaving</h2>
+  <ul class={text.ul}>
+    <li>
+      <span class={text.label}>Show on Plex home</span> and{' '}
+      <span class={text.label}>Show on Plex library recommended</span> put the
+      collection on every user's home screen and on the library's recommended
+      tab, so it works as a "Leaving soon" list.
+    </li>
+    <li>
+      <span class={text.label}>Collection items sort</span> sets the order of
+      the collection in Plex, for example with the item that goes first at the
+      top.
+    </li>
+    <li>
+      <span class={text.label}>Overlays</span> draw the date or the days left on
+      the posters of a collection whose action deletes files and that has a wait
+      set. The default template writes "Leaving" and the date.
+    </li>
+  </ul>
+  <p class={text.p}>
+    The home and recommended options, and sorting the collection on the media
+    server, are only available with Plex. Overlays also work with Jellyfin and
+    Emby.
+  </p>
+
+  <h2 class={text.h2}>Works with the rest of your Plex setup</h2>
+  <div
+    class={text.scroll}
+    tabindex="0"
+    role="region"
+    aria-label="Apps Maintainerr works with"
+  >
+    <table class={text.table}>
+      <thead>
+        <tr>
+          <th scope="col" class={text.th}>
+            App
+          </th>
+          <th scope="col" class={text.th}>
+            What Maintainerr does with it
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class={text.td}>Radarr and Sonarr</td>
+          <td class={text.td}>
+            Pick a server and its action in a rule to delete or unmonitor
+            through it. With Add import list exclusions on, import lists do not
+            add removed media back.
+          </td>
+        </tr>
+        <tr>
+          <td class={text.td}>Tautulli</td>
+          <td class={text.td}>
+            Adds Tautulli's watch history to rules, including views and watch
+            time per user. Tautulli works with Plex only.
+          </td>
+        </tr>
+        <tr>
+          <td class={text.td}>Tracearr</td>
+          <td class={text.td}>
+            Adds the plays Tracearr recorded after you connected it to Plex.
+            Needs Tracearr 2.7.0 or later.
+          </td>
+        </tr>
+        <tr>
+          <td class={text.td}>Seerr and Ombi</td>
+          <td class={text.td}>
+            Rules on requests, such as who asked and when. After a delete,
+            Seerr's own availability sync updates the media's availability, or
+            Force delete Seerr request deletes it (with CSRF protection turned
+            off in Seerr). Force delete Ombi request deletes the Ombi request.
+          </td>
+        </tr>
+        <tr>
+          <td class={text.td}>qBittorrent and Transmission</td>
+          <td class={text.td}>
+            When a rule deletes a movie's files through Radarr, or a whole show
+            through Sonarr, Maintainerr removes the matching download once the
+            client's seeding goal is met, or its own fallback when the client
+            sets none. This is best effort.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class={text.h2}>Before you start</h2>
+  <ul class={text.ul}>
+    <li>
+      Maintainerr runs in a container: Docker (amd64 and arm64), Podman or
+      Kubernetes. It works with one media server at a time.
+    </li>
+    <li>You need a Plex admin account to sign in.</li>
+    <li>
+      If Plex runs on your local network, set its Secure connections setting to
+      Preferred instead of Required.
+    </li>
+    <li>
+      Maintainerr has no login of its own. Use it on your local network or over
+      a VPN, or put an authenticating reverse proxy in front of it before you
+      open it to the internet.
+    </li>
+  </ul>
+  <p class={text.p}>Where to go next:</p>
+  <ul class={text.ul}>
+    <li>
+      <a href={pages.plexGuide.href} class={text.link}>
+        Follow the guide to deleting unwatched Plex media
+      </a>
+    </li>
+    <li>
+      <a
+        href={`${docs}/configuration/#plex`}
+        class={text.link}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Read the Plex setup in the documentation
+      </a>
+    </li>
+  </ul>
+</ContentPage>
