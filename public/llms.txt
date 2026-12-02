@@ -15,6 +15,7 @@ Rules can use data from Plex, Jellyfin, Emby, Radarr, Sonarr, Sportarr, Seerr, O
 ## Docs
 
 - [Documentation](https://docs.maintainerr.info/): Setup and usage guide
+- [Quick start](https://docs.maintainerr.info/quick-start/): From installing Maintainerr to the first cleanup, the same for Plex, Jellyfin and Emby
 - [Installation](https://docs.maintainerr.info/installation/): Docker, Docker Compose, Podman (Quadlet) and Kubernetes
 - [Configuration](https://docs.maintainerr.info/configuration/): Connecting media servers, \*arr apps, request apps, download clients and watch-statistics services
 - [Rules](https://docs.maintainerr.info/rules/): How rules are built from properties and combined

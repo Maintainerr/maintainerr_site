@@ -52,8 +52,10 @@ export type Server = keyof typeof pages
 
 export const contentPages = Object.values(pages)
 
-// Two of the most popular movie rules on the community server (ids 23 and 19),
-// exported for each server by Maintainerr 3.33.0 to src/rules/<server>-<slug>.yaml.
+// Two popular movie rules on the community server (ids 23 and 18), exported
+// for each server by Maintainerr 3.33.0 to src/rules/<server>-<slug>.yaml.
+// More popular rules are left out on purpose: 19 counts a missing rating as 0,
+// and 14 uses a Radarr property that 3.33.0 no longer has.
 // src/assets/rules/<server>-<slug>.png shows each in the rule editor.
 export const starterRules = [
   {
@@ -71,18 +73,16 @@ export const starterRules = [
       'The first of its four sections in the rule editor. Import is at the top right.',
   },
   {
-    slug: 'old-low-rated',
-    title: 'Old unwatched movies with low ratings',
+    slug: 'unwatched-400-days',
+    title: 'Movies nobody has watched for 400 days',
     needs: '',
-    intro: 'A movie goes into the collection when all of these are true:',
+    intro: 'A movie goes into the collection when either of these is true:',
     conditions: [
-      'It was added more than three years ago.',
-      'Nobody has finished watching it.',
-      'Audiences rate it under 5 out of 10.',
-      'Critics rate it under 5 out of 10.',
+      'Nobody has finished watching it, and it was added more than 400 days ago.',
+      'It was last watched more than 400 days ago.',
     ],
     caption:
-      'The first two of its four sections in the rule editor. Import is at the top right.',
+      'Both of its sections in the rule editor. Import is at the top right.',
   },
 ]
 
