@@ -1,0 +1,369 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro'
+import { pages, text } from '../../content'
+
+const docs = 'https://docs.maintainerr.info'
+
+const dataFolder = `mkdir data
+sudo chown -R 1000:1000 data`
+
+// The command from the Maintainerr README.
+const dockerRun = `docker run -d \\
+--name maintainerr \\
+-e TZ=Europe/Brussels \\
+-v ./data:/opt/data \\
+-u 1000:1000 \\
+-p 6246:6246 \\
+--restart unless-stopped \\
+ghcr.io/maintainerr/maintainerr:latest`
+---
+
+<ContentPage
+  title="How to auto-delete unwatched Plex media - Maintainerr"
+  description="Install Maintainerr with Docker, connect Plex, and set up rules that delete movies and shows nobody has watched, with a countdown before anything goes."
+>
+  <h1 class={text.h1}>
+    How to automatically delete unwatched movies and shows from Plex
+  </h1>
+  <p class={text.lead}>
+    This guide sets up Maintainerr, a free and open-source app you host
+    yourself, to delete the movies and shows on your Plex server that nobody has
+    watched. Nothing is removed straight away: matches first wait in a Plex
+    collection for the number of days you choose, and leave it again if someone
+    watches them.
+  </p>
+
+  <h2 class={text.h2}>What you need</h2>
+  <ul class={text.ul}>
+    <li>A Plex Media Server and a Plex admin account.</li>
+    <li>A computer or NAS that runs Docker and can reach your Plex server.</li>
+    <li>Radarr and Sonarr, if they manage your library. They are optional.</li>
+  </ul>
+
+  <h2 class={text.h2}>1. Install Maintainerr</h2>
+  <p class={text.p}>
+    Maintainerr has no login of its own and stores the keys of the services you
+    connect, so run it on your local network or reach it over a VPN. Put an
+    authenticating reverse proxy in front of it before you open it to the
+    internet.
+  </p>
+  <p class={text.p}>
+    First create a folder for its settings and logs, and make sure the user
+    1000:1000 that Maintainerr runs as can write to it:
+  </p>
+  <pre
+    class={text.pre}
+    tabindex="0"
+    aria-label="data folder commands"
+  ><code>{dataFolder}</code></pre>
+  <p class={text.p}>Then start Maintainerr with Docker from the same place:</p>
+  <pre
+    class={text.pre}
+    tabindex="0"
+    aria-label="docker run command"
+  ><code>{dockerRun}</code></pre>
+  <p class={text.p}>
+    Set TZ to your own time zone, and keep the data folder when you update. To
+    publish the port on one address only, replace -p 6246:6246 with your
+    server's LAN address and the port, such as -p 192.168.1.10:6246:6246 for a
+    server at 192.168.1.10. The{' '}
+    <a
+      href={`${docs}/installation/`}
+      class={text.link}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      installation docs
+    </a>{' '}
+    also cover Docker Compose, Podman and Kubernetes.
+  </p>
+  <p class={text.p}>
+    When the container is running, open http://your-server:6246 in a browser,
+    with the LAN address in place of your-server if you bound the port to it.
+  </p>
+
+  <h2 class={text.h2}>2. Connect Plex</h2>
+  <ol class={text.ol}>
+    <li>
+      Open <span class={text.label}>Services</span> in the sidebar and choose
+      Plex on the media server card.
+    </li>
+    <li>
+      Click <span class={text.label}>Authenticate with Plex</span> and sign in
+      with your Plex admin account.
+    </li>
+    <li>
+      Pick your server from the <span class={text.label}>Server</span> list and
+      click
+      <span class={text.label}>Save Changes</span>.{' '}
+      <span class={text.label}>Test Connection</span> checks that Maintainerr
+      can reach it.
+    </li>
+  </ol>
+  <p class={text.p}>
+    If the server list stays empty, the usual cause is that Plex publishes no
+    address Maintainerr can reach. DNS problems in the container can also break
+    discovery. The{' '}
+    <a
+      href={`${docs}/configuration/#plex`}
+      class={text.link}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Plex section of the docs
+    </a>{' '}
+    covers both. If Plex runs on your local network, also set its Secure
+    connections setting to Preferred instead of Required.
+  </p>
+
+  <h2 class={text.h2}>3. Connect Radarr and Sonarr (optional)</h2>
+  <p class={text.p}>
+    If Radarr or Sonarr manage your library, add them under{' '}
+    <span class={text.label}>Services</span> with their URL and API key. A rule
+    that names one of them deletes or unmonitors through it. When a rule with a
+    delete action names none, or that server does not track the item,
+    Maintainerr deletes the files through Plex instead. A Radarr or Sonarr that
+    still monitors that media would then see it as missing and could download it
+    again.
+  </p>
+
+  <h2 class={text.h2}>4. Create the rule</h2>
+  <p class={text.p}>
+    Open <span class={text.label}>Rules</span> and click{' '}
+    <span class={text.label}>New Rule</span>. Fill in the general settings:
+  </p>
+  <ul class={text.ul}>
+    <li>
+      <span class={text.label}>Name</span>: Unwatched movies. The Plex
+      collection gets the same name.
+    </li>
+    <li>
+      <span class={text.label}>Library</span>: your movie library.
+    </li>
+    <li>
+      <span class={text.label}>Radarr server</span>: your Radarr server, or{' '}
+      <span class={text.label}>None</span> to delete through Plex. Then set{' '}
+      <span class={text.label}>Radarr action</span> (or{' '}
+      <span class={text.label}>Plex action</span>) to{' '}
+      <span class={text.label}>Delete</span>.
+    </li>
+    <li>
+      <span class={text.label}>Take action after days</span>: 30, the default
+      once you pick an action. This is how long a movie stays in the collection
+      before it can be deleted.
+    </li>
+  </ul>
+  <p class={text.p}>
+    Then fill in the first rule under <span class={text.label}>Rules</span>,
+    click <span class={text.label}>Add Rule</span>, and fill in the second:
+  </p>
+  <div
+    class={text.scroll}
+    tabindex="0"
+    role="region"
+    aria-label="Rules for unwatched movies"
+  >
+    <table class={text.table}>
+      <thead>
+        <tr>
+          <th scope="col" class={text.th}>
+            Operator
+          </th>
+          <th scope="col" class={text.th}>
+            First Value
+          </th>
+          <th scope="col" class={text.th}>
+            Action
+          </th>
+          <th scope="col" class={text.th}>
+            Second Value
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class={text.td}>(none on the first rule)</td>
+          <td class={text.td}>Plex - Date added</td>
+          <td class={text.td}>Before</td>
+          <td class={text.td}>Amount of days, with 90 as the Custom Value</td>
+        </tr>
+        <tr>
+          <td class={text.td}>AND</td>
+          <td class={text.td}>Plex - Last view date</td>
+          <td class={text.td}>Does Not Exist</td>
+          <td class={text.td}>(none)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class={text.p}>
+    Click <span class={text.label}>Save</span>. Together the two rules match
+    movies added more than 90 days ago that nobody has played. Plex moves the
+    last view date on any playback, even a short one, and when an item is marked
+    as played, so a movie someone started counts as watched here.
+  </p>
+  <p class={text.p}>
+    A wider version also catches movies that were watched, but not in the last
+    90 days. It needs two sections: click{' '}
+    <span class={text.label}>New Section</span> for the second one, and use its
+    Section Operator.
+  </p>
+  <div
+    class={text.scroll}
+    tabindex="0"
+    role="region"
+    aria-label="Rules for movies not watched in 90 days"
+  >
+    <table class={text.table}>
+      <thead>
+        <tr>
+          <th scope="col" class={text.th}>
+            Section
+          </th>
+          <th scope="col" class={text.th}>
+            Operator
+          </th>
+          <th scope="col" class={text.th}>
+            First Value
+          </th>
+          <th scope="col" class={text.th}>
+            Action
+          </th>
+          <th scope="col" class={text.th}>
+            Second Value
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class={text.td}>1</td>
+          <td class={text.td}>(none)</td>
+          <td class={text.td}>Plex - Last view date</td>
+          <td class={text.td}>Does Not Exist</td>
+          <td class={text.td}>(none)</td>
+        </tr>
+        <tr>
+          <td class={text.td}>1</td>
+          <td class={text.td}>OR</td>
+          <td class={text.td}>Plex - Last view date</td>
+          <td class={text.td}>Before</td>
+          <td class={text.td}>Amount of days, 90</td>
+        </tr>
+        <tr>
+          <td class={text.td}>2</td>
+          <td class={text.td}>AND (Section Operator)</td>
+          <td class={text.td}>Plex - Date added</td>
+          <td class={text.td}>Before</td>
+          <td class={text.td}>Amount of days, 90</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class={text.h2}>5. Check what the rule found</h2>
+  <p class={text.p}>
+    On the Rules page, click <span class={text.label}>Run Rules</span>, or the
+    play button on the rule's card to run only this rule. Then open{' '}
+    <span class={text.label}>Collections</span> and the Unwatched movies
+    collection to see every match and how many days each one has left.
+  </p>
+  <p class={text.p}>
+    Running rules never deletes anything. If a movie is missing from the
+    collection, or should not be in it,{' '}
+    <span class={text.label}>Test Media</span> on the collection page shows how
+    each rule judged it. To keep a movie, use{' '}
+    <span class={text.label}>Remove</span> on its card. That also excludes it,
+    so the rule does not add it back.
+  </p>
+
+  <h2 class={text.h2}>6. Add a rule for shows</h2>
+  <p class={text.p}>
+    Create a second rule for your TV library. Set{' '}
+    <span class={text.label}>Media type</span> to{' '}
+    <span class={text.label}>Shows</span>, then pick your Sonarr server with{' '}
+    <span class={text.label}>Delete entire show</span>, or{' '}
+    <span class={text.label}>None</span> and{' '}
+    <span class={text.label}>Plex action</span> Delete. The same two rules work:
+    for a show, Last view date is the newest view Plex has recorded for any of
+    its episodes, or the show's own last view date if that is newer. With Media
+    type Seasons or Episodes you can clear out single seasons or episodes
+    instead of whole shows.
+  </p>
+
+  <h2 class={text.h2}>7. Let it run</h2>
+  <p class={text.p}>
+    By default, Maintainerr runs the rules every 8 hours and handles the
+    collections every 12 hours. Media someone watches leaves its collection at
+    the next successful rule run. An item still in a collection after its 30
+    days becomes eligible for deletion, and the next collection run deletes it,
+    unless that run sees it playing when it starts or the item's last rule check
+    failed. Then it waits for a later run. A view shortly before the deadline
+    only saves an item if a successful rule run comes first.
+  </p>
+
+  <h2 class={text.h2}>Optional: a "Leaving soon" row on Plex</h2>
+  <ul class={text.ul}>
+    <li>
+      Turn on <span class={text.label}>Show on Plex home</span> in the rule to
+      show the collection on every user's home screen. This option is Plex-only.
+    </li>
+    <li>
+      To draw the leave date on each poster, turn on{' '}
+      <span class={text.label}>Enable overlays</span> under Overlays, Settings,
+      and then <span class={text.label}>Enable overlays</span> in the rule. The
+      rule already deletes files and has a wait set, which overlays need, and
+      the default template, Classic Pill, writes "Leaving" and the date.
+    </li>
+  </ul>
+
+  <h2 class={text.h2}>Using Jellyfin or Emby?</h2>
+  <p class={text.p}>
+    In step 2, connect your server the way{' '}
+    <a href={pages.jellyfin.href} class={text.link}>
+      Maintainerr for Jellyfin
+    </a>{' '}
+    or{' '}
+    <a href={pages.emby.href} class={text.link}>
+      Maintainerr for Emby
+    </a>{' '}
+    describes it. In the rules, pick values that start with Jellyfin or Emby
+    instead of Plex, use Jellyfin action or Emby action to delete without Radarr
+    or Sonarr, and skip Show on Plex home, which they do not have. One more
+    difference: on Jellyfin and Emby, Last view date only counts plays that get
+    far enough for the server to count them as watched. To match media nobody
+    has started at all, use Last play date (including unfinished) with Does Not
+    Exist. The other steps are the same.
+  </p>
+
+  <h2 class={text.h2}>More help</h2>
+  <p class={text.p}>
+    The{' '}
+    <a
+      href={`${docs}/rules/`}
+      class={text.link}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      rules documentation
+    </a>{' '}
+    covers sections, operators and every other action, and the{' '}
+    <a
+      href={`${docs}/glossary/`}
+      class={text.link}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      glossary
+    </a>{' '}
+    lists every value a rule can use. The{' '}
+    <a
+      href="https://discord.maintainerr.info/"
+      class={text.link}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Maintainerr Discord
+    </a>{' '}
+    is the place for questions.
+  </p>
+</ContentPage>
