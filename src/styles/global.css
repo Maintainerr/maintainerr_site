@@ -16,3 +16,10 @@ html,
 body {
   overflow-x: clip;
 }
+
+/* The app's card: a zinc-700 edge on a dark zinc-900 fill. */
+@layer components {
+  .app-card {
+    @apply rounded-lg border border-zinc-700 bg-zinc-900/80;
+  }
+}

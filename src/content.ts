@@ -31,9 +31,9 @@ export const text = {
   // inline-block drops the spaces the formatter leaves inside long links,
   // which the underline would otherwise show.
   link: 'inline-block text-amber-500 hover:text-amber-400 font-semibold underline underline-offset-2',
-  // White text passes WCAG AA on amber-700 and on the amber-800 hover.
+  // The app's dark primary button. White text passes WCAG AA on both colors.
   button:
-    'inline-block text-white font-semibold bg-amber-700 hover:bg-amber-800 transition-colors rounded-lg px-4 py-3',
+    'inline-block text-white font-semibold bg-amber-900 hover:bg-amber-700 transition-colors rounded-md px-4 py-3',
   label: 'font-semibold text-zinc-100',
   code: 'rounded bg-zinc-900 px-1.5 py-0.5 text-sm text-zinc-100',
   pre: 'mb-4 overflow-x-auto rounded-lg bg-zinc-900 p-4 text-xs sm:text-sm text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500',
