@@ -4,7 +4,14 @@
 
 Maintainerr gathers the media that matches your rules into a collection. Each collection has an action you choose: delete the files, unmonitor or delete the items in Radarr, Sonarr or Sportarr, change their quality profile, or do nothing. On scheduled runs, the collection handler considers items for deletion or unmonitoring after they have spent the configured number of days in the collection, which gives people time to watch them. A quality-profile change does not wait for those days. Maintainerr can delete the matching requests in Seerr or Ombi too.
 
-Rules can use data from Plex, Jellyfin, Emby, Radarr, Sonarr, Sportarr, Seerr, Ombi, Tautulli, Streamystats and Tracearr.
+Rules can use data from Plex, Jellyfin, Emby, Radarr, Sonarr, Sportarr, Seerr, Ombi, Tautulli, Streamystats and Tracearr. Maintainerr connects to one media server at a time. Tautulli works only with Plex, and Streamystats only with Jellyfin.
+
+## Guides
+
+- [Maintainerr for Plex](https://maintainerr.info/plex/): How Maintainerr works with Plex, rules to start with, and the options only Plex has
+- [Maintainerr for Jellyfin](https://maintainerr.info/jellyfin/): How Maintainerr works with Jellyfin, Streamystats and Tracearr
+- [Maintainerr for Emby](https://maintainerr.info/emby/): How Maintainerr works with Emby, including Sign in with Emby
+- [How to delete unwatched Plex media automatically](https://maintainerr.info/guides/delete-unwatched-plex-media/): Install Maintainerr with Docker, connect Plex and set up a first cleanup rule
 
 ## Docs
 
