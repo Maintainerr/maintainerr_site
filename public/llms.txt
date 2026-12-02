@@ -6,16 +6,16 @@ Maintainerr gathers the media that matches your rules into a collection. Each co
 
 Rules can use data from Plex, Jellyfin, Emby, Radarr, Sonarr, Sportarr, Seerr, Ombi, Tautulli, Streamystats and Tracearr. Maintainerr connects to one media server at a time. Tautulli works only with Plex, and Streamystats only with Jellyfin.
 
-## Guides
+## Media servers
 
-- [Maintainerr for Plex](https://maintainerr.info/plex/): How Maintainerr works with Plex, rules to start with, and the options only Plex has
-- [Maintainerr for Jellyfin](https://maintainerr.info/jellyfin/): How Maintainerr works with Jellyfin, Streamystats and Tracearr
-- [Maintainerr for Emby](https://maintainerr.info/emby/): How Maintainerr works with Emby, including Sign in with Emby
-- [How to delete unwatched Plex media automatically](https://maintainerr.info/guides/delete-unwatched-plex-media/): Install Maintainerr with Docker, connect Plex and set up a first cleanup rule
+- [Maintainerr for Plex](https://maintainerr.info/plex/): What Maintainerr uses from Plex, and two popular rules to import as YAML
+- [Maintainerr for Jellyfin](https://maintainerr.info/jellyfin/): What Maintainerr uses from Jellyfin, Streamystats and Tracearr, and two popular rules to import as YAML
+- [Maintainerr for Emby](https://maintainerr.info/emby/): What Maintainerr uses from Emby, and two popular rules to import as YAML
 
 ## Docs
 
 - [Documentation](https://docs.maintainerr.info/): Setup and usage guide
+- [Quick start](https://docs.maintainerr.info/quick-start/): From installing Maintainerr to the first cleanup, the same for Plex, Jellyfin and Emby
 - [Installation](https://docs.maintainerr.info/installation/): Docker, Docker Compose, Podman (Quadlet) and Kubernetes
 - [Configuration](https://docs.maintainerr.info/configuration/): Connecting media servers, \*arr apps, request apps, download clients and watch-statistics services
 - [Rules](https://docs.maintainerr.info/rules/): How rules are built from properties and combined

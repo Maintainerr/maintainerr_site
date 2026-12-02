@@ -5,7 +5,6 @@ import Layout from './Layout.astro'
 import Menu from '../components/Menu.astro'
 import Footer from '../components/Footer.astro'
 import background from '../assets/background.png'
-import { contentPages, text } from '../content'
 
 interface Props {
   title: string
@@ -13,9 +12,6 @@ interface Props {
 }
 
 const { title, description } = Astro.props
-const path = Astro.url.pathname
-const here = path.endsWith('/') ? path : `${path}/`
-const related = contentPages.filter((page) => page.href !== here)
 ---
 
 <Layout title={title} description={description}>
@@ -33,32 +29,14 @@ const related = contentPages.filter((page) => page.href !== here)
     />
 
     <!-- Gradient Overlay -->
-    <div class="fixed top-0 left-0 w-full h-lvh bg-gradient-to-b from-[#070a0f]/60 to-black z-[-4] pointer-events-none"></div>
+    <div class="fixed top-0 left-0 w-full h-lvh bg-gradient-to-b from-veil to-page z-[-4] pointer-events-none"></div>
 
     <Menu />
 
     <main class="px-4 max-w-4xl m-auto my-8">
-      <article class="bg-zinc-800 rounded-lg p-6 md:p-12 text-zinc-300 leading-relaxed">
+      <article class="app-card p-6 md:p-12 text-fg-soft leading-relaxed">
         <slot />
       </article>
-
-      <nav aria-label="More from Maintainerr" class="mt-8 px-2">
-        <h2 class="text-zinc-100 font-semibold mb-3">More from Maintainerr</h2>
-        <ul class="space-y-2">
-          <li>
-            <a href="/" class={text.link}>
-              Maintainerr home page
-            </a>
-          </li>
-          {related.map((page) => (
-            <li>
-              <a href={page.href} class={text.link}>
-                {page.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </main>
 
     <Footer />
