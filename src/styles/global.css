@@ -2,7 +2,7 @@
 /* Load the legacy config (content globs + Flowbite plugin) under Tailwind v4. */
 @config '../../tailwind.config.cjs';
 
-/* Site colours, after the app's dark zinc and amber (apps/ui/styles/globals.css).
+/* Site colors, after the app's dark zinc and amber (apps/ui/styles/globals.css).
    Dark is the default. A light system setting swaps in the values below. */
 @theme {
   --color-page: #000000;
@@ -49,8 +49,8 @@
   }
 }
 
-/* Page colour on <html> only, so the fixed background image never flashes
-   another colour on mobile (address-bar resize / overscroll). Setting it on
+/* Page color on <html> only, so the fixed background image never flashes
+   another color on mobile (address-bar resize / overscroll). Setting it on
    <body> would paint over the z-index:-5 background image and hide it. */
 html {
   color-scheme: dark light;

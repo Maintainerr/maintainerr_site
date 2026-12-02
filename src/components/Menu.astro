@@ -69,13 +69,47 @@ const otherLinks = [
           ></path>
         </svg>
       </button>
+      <!-- Each menu follows its button, so Tab reaches its links next. -->
+      <div id="mobile-menu" class="hidden z-50 w-64 mt-4 px-2">
+        <ul class="flex flex-col divide-y divide-line rounded-lg border border-line bg-bar shadow-2xl">
+          <li class="py-2">
+            <p class="px-6 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-muted">
+              Documentation
+            </p>
+            <ul>
+              {docLinks.map((link) => (
+                <li>
+                  <a
+                    class="block px-6 py-2 font-semibold text-fg hover:bg-fg/5 hover:text-link"
+                    href={link.href}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+          {otherLinks.map((link) => (
+            <li>
+              <a
+                class="block px-6 py-4 text-lg font-semibold text-fg hover:bg-fg/5 hover:text-link"
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
       <div class="hidden md:flex md:items-center">
         <button
           type="button"
           data-dropdown-toggle="docs-menu"
           aria-controls="docs-menu"
           aria-expanded="false"
-          class="flex items-center gap-1 px-4 font-semibold text-fg hover:text-link"
+          class="flex items-center gap-1 px-4 font-semibold text-fg decoration-link decoration-2 underline-offset-8 hover:underline"
         >
           Documentation
           <svg
@@ -92,9 +126,26 @@ const otherLinks = [
             ></path>
           </svg>
         </button>
+        <div
+          id="docs-menu"
+          class="hidden z-50 w-64 rounded-lg border border-line bg-bar shadow-2xl"
+        >
+          <ul class="py-2">
+            {docLinks.map((link) => (
+              <li>
+                <a
+                  class="block px-4 py-2 font-semibold text-fg hover:bg-fg/5 hover:text-link"
+                  href={link.href}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
         {otherLinks.map((link) => (
           <a
-            class="px-4 font-semibold text-fg hover:text-link"
+            class="px-4 font-semibold text-fg decoration-link decoration-2 underline-offset-8 hover:underline"
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
@@ -106,60 +157,6 @@ const otherLinks = [
     </div>
   </div>
 </nav>
-
-<!-- Desktop Documentation dropdown -->
-<div
-  id="docs-menu"
-  class="hidden z-50 w-64 rounded-lg border border-line bg-bar shadow-2xl"
->
-  <ul class="py-2">
-    {docLinks.map((link) => (
-      <li>
-        <a
-          class="block px-4 py-2 font-semibold text-fg hover:bg-fg/5 hover:text-link"
-          href={link.href}
-        >
-          {link.label}
-        </a>
-      </li>
-    ))}
-  </ul>
-</div>
-
-<!-- Mobile dropdown -->
-<div id="mobile-menu" class="hidden z-50 w-64 mt-4 px-2">
-  <ul class="flex flex-col divide-y divide-line rounded-lg border border-line bg-bar shadow-2xl">
-    <li class="py-2">
-      <p class="px-6 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-muted">
-        Documentation
-      </p>
-      <ul>
-        {docLinks.map((link) => (
-          <li>
-            <a
-              class="block px-6 py-2 font-semibold text-fg hover:bg-fg/5 hover:text-link"
-              href={link.href}
-            >
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </li>
-    {otherLinks.map((link) => (
-      <li>
-        <a
-          class="block px-6 py-4 text-lg font-semibold text-fg hover:bg-fg/5 hover:text-link"
-          href={link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {link.label}
-        </a>
-      </li>
-    ))}
-  </ul>
-</div>
 
 <script>
   // Transparent over the hero so the background image isn't covered; fade in
@@ -180,7 +177,9 @@ const otherLinks = [
   }
   // Flowbite toggles each dropdown's `hidden` class but never the button's
   // aria-expanded, so mirror the state for screen readers.
-  for (const toggle of document.querySelectorAll('[data-dropdown-toggle]')) {
+  for (const toggle of document.querySelectorAll<HTMLElement>(
+    '[data-dropdown-toggle]',
+  )) {
     const menu = document.getElementById(
       toggle.getAttribute('data-dropdown-toggle') ?? '',
     )
@@ -191,5 +190,11 @@ const otherLinks = [
         String(!menu.classList.contains('hidden')),
       )
     }).observe(menu, { attributes: true, attributeFilter: ['class'] })
+    // Flowbite has no Escape handling: close the menu and return focus.
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || menu.classList.contains('hidden')) return
+      toggle.click()
+      toggle.focus()
+    })
   }
 </script>
