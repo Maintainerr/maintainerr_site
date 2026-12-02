@@ -7,7 +7,7 @@ import icon from 'astro-icon'
 export default defineConfig({
   integrations: [icon(), sitemap()],
   site: 'https://maintainerr.info',
-  // The Plex guide moved to the docs; its old address lands on the Plex page.
+  // The old Plex guide is gone; its address lands on the Plex page.
   redirects: {
     '/guides/delete-unwatched-plex-media': '/plex/',
   },

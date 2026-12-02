@@ -8,9 +8,9 @@ Rules can use data from Plex, Jellyfin, Emby, Radarr, Sonarr, Sportarr, Seerr, O
 
 ## Media servers
 
-- [Maintainerr for Plex](https://maintainerr.info/plex/): How Maintainerr works with Plex, rules to start with, and the options only Plex has
-- [Maintainerr for Jellyfin](https://maintainerr.info/jellyfin/): How Maintainerr works with Jellyfin, Streamystats and Tracearr
-- [Maintainerr for Emby](https://maintainerr.info/emby/): How Maintainerr works with Emby, including Sign in with Emby
+- [Maintainerr for Plex](https://maintainerr.info/plex/): What Maintainerr uses from Plex, and two popular rules to import as YAML
+- [Maintainerr for Jellyfin](https://maintainerr.info/jellyfin/): What Maintainerr uses from Jellyfin, Streamystats and Tracearr, and two popular rules to import as YAML
+- [Maintainerr for Emby](https://maintainerr.info/emby/): What Maintainerr uses from Emby, and two popular rules to import as YAML
 
 ## Docs
 

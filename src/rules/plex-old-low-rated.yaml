@@ -1,0 +1,29 @@
+mediaType: MOVIES
+rules:
+  - "0":
+      - firstValue: Plex.addDate
+        action: BEFORE
+        customValue:
+          type: custom_days
+          value: "1096"
+  - "1":
+      - operator: AND
+        firstValue: Plex.viewCount
+        action: EQUALS
+        customValue:
+          type: number
+          value: 0
+  - "2":
+      - operator: AND
+        firstValue: Plex.rating_audience
+        action: SMALLER
+        customValue:
+          type: number
+          value: 5
+  - "3":
+      - operator: AND
+        firstValue: Plex.rating_critics
+        action: SMALLER
+        customValue:
+          type: number
+          value: 5

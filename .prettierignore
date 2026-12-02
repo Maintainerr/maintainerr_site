@@ -6,3 +6,5 @@ package-lock.json
 public/
 src/icons/
 *.svg
+# Rule files exactly as the app exports them
+src/rules/

@@ -1,0 +1,165 @@
+---
+import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+import ContentPage from '../layouts/ContentPage.astro'
+import { pages, starterRules, text, type Server } from '../content'
+
+export function getStaticPaths() {
+  return Object.keys(pages).map((server) => ({ params: { server } }))
+}
+
+const server = Astro.params.server as Server
+const page = pages[server]
+const docs = 'https://docs.maintainerr.info'
+
+const yaml = import.meta.glob<string>('../rules/*.yaml', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+})
+const shots = import.meta.glob<ImageMetadata>('../assets/rules/*.png', {
+  import: 'default',
+  eager: true,
+})
+const rules = starterRules.map((rule) => {
+  const file = `${server}-${rule.slug}`
+  return {
+    ...rule,
+    file,
+    yaml: yaml[`../rules/${file}.yaml`],
+    shot: shots[`../assets/rules/${file}.png`],
+  }
+})
+---
+
+<ContentPage title={page.title} description={page.description}>
+  <h1 class={text.h1}>Clean up your {page.short} library automatically</h1>
+  <p class={text.lead}>{page.lead}</p>
+  <div class="flex flex-wrap gap-4 mb-2">
+    <a href={`${docs}/installation/`} class={text.button}>
+      Install Maintainerr
+    </a>
+    <a href={`${docs}/configuration/#${server}`} class={text.button}>
+      Connect {page.short}
+    </a>
+  </div>
+
+  <h2 class={text.h2}>What it uses from {page.short}</h2>
+  <ul class={text.ul}>
+    {page.uses.map((item) => (
+      <li>{item}</li>
+    ))}
+  </ul>
+
+  <h2 class={text.h2}>Start with a popular rule</h2>
+  <p class={text.p}>
+    Two of the most popular rules from the Community list in Maintainerr,
+    exported from Maintainerr 3.33.0 for {page.short}. To use one:
+  </p>
+  <ol class={text.ol}>
+    <li>In Maintainerr, open Rules and click New Rule.</li>
+    <li>
+      Pick a movie library and an action, such as Delete. Take action after days
+      starts at 30.
+    </li>
+    <li>
+      Under Rules, click Import, paste the YAML or upload the file, and click
+      Import. Then click Save.
+    </li>
+    <li>
+      Click Run Rules and open the rule's collection to see what it found.
+      Nothing is deleted before an item has been in the collection for the days
+      you set, and you can remove anything you want to keep.
+    </li>
+  </ol>
+
+  {rules.map((rule) => (
+    <section
+      aria-labelledby={rule.file}
+      class="mt-8 rounded-lg border border-line p-4 sm:p-5"
+    >
+      <h3 id={rule.file} class={text.h3}>
+        {rule.title}
+      </h3>
+      <p class="mb-3 text-sm text-muted">
+        {rule.needs
+          ? `Needs ${page.short} and ${rule.needs}.`
+          : `Needs only ${page.short}.`}
+      </p>
+      <p class="mb-2">{rule.intro}</p>
+      <ul class={text.ul}>
+        {rule.conditions.map((condition) => (
+          <li>{condition}</li>
+        ))}
+      </ul>
+      <figure class="my-4">
+        <a href={rule.shot.src} class="block">
+          <Image
+            src={rule.shot}
+            alt={`Maintainerr's rule editor showing this rule with ${page.short} values`}
+            widths={[560, 840, 1120, 1680]}
+            sizes="(min-width: 56rem) 760px, calc(100vw - 7.5rem)"
+            format="webp"
+            quality={85}
+            class="w-full h-auto rounded-md border border-line"
+          />
+        </a>
+        <figcaption class="mt-2 text-sm text-muted">{rule.caption}</figcaption>
+      </figure>
+      <div class="flex flex-wrap gap-3">
+        <button
+          type="button"
+          data-copy={`${rule.file}-yaml`}
+          class={text.buttonSmall}
+        >
+          Copy YAML
+        </button>
+        <a href={`/rules/${rule.file}.yaml`} download class={text.buttonSmall}>
+          Download YAML
+        </a>
+      </div>
+      <details class="mt-3">
+        <summary class="cursor-pointer font-semibold text-fg hover:text-link">
+          Show the YAML
+        </summary>
+        <pre
+          id={`${rule.file}-yaml`}
+          tabindex="0"
+          class={text.pre}
+        >{rule.yaml}</pre>
+      </details>
+    </section>
+  ))}
+
+  <p class="mt-8">
+    <a
+      href={`${docs}/rules/`}
+      class={text.link}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      How rules work
+    </a>
+    explains how to change a rule or write your own.
+  </p>
+</ContentPage>
+
+<script>
+  // Copies a rule's YAML for pasting into the app's Import dialog.
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    '[data-copy]',
+  )) {
+    const label = button.textContent
+    button.addEventListener('click', async () => {
+      const id = button.dataset.copy ?? ''
+      const yaml = document.getElementById(id)?.textContent ?? ''
+      try {
+        await navigator.clipboard.writeText(yaml)
+        button.textContent = 'Copied'
+      } catch {
+        button.textContent = 'Copy failed'
+      }
+      setTimeout(() => (button.textContent = label), 2000)
+    })
+  }
+</script>
