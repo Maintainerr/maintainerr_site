@@ -1,7 +1,25 @@
 ---
-import Image from 'astro/components/Image.astro'
 import maintainerrLogo from '../assets/logo.svg'
+import maintainerrLogoLight from '../assets/logo-light.svg'
+import { contentPages } from '../content'
 import '../styles/global.css'
+
+const docs = 'https://docs.maintainerr.info'
+
+// The Documentation menu: installation, then this site's page for each server.
+const docLinks = [
+  { href: `${docs}/installation/`, label: 'Installation' },
+  ...contentPages.map((page) => ({ href: page.href, label: page.label })),
+]
+
+const otherLinks = [
+  {
+    href: 'https://features.maintainerr.info/?view=most-wanted',
+    label: 'Feature Requests',
+  },
+  { href: 'https://discord.maintainerr.info', label: 'Discord' },
+  { href: 'https://github.com/maintainerr/maintainerr', label: 'GitHub' },
+]
 ---
 
 <!-- Sentinel marking the top of the page; the nav goes opaque once it scrolls out. -->
@@ -14,19 +32,26 @@ import '../styles/global.css'
 <nav class="sticky top-0 z-50">
   <div class="mx-auto max-w-7xl px-4">
     <div data-nav class="flex items-center justify-between px-4 py-2">
-      <Image
-        src={maintainerrLogo}
-        alt="Maintainerr Logo"
-        width={340}
-        height={100}
-        class="w-[150px]"
-        loading="eager"
-      />
-
+      <a href="/" aria-label="Maintainerr home page" class="shrink-0">
+        <picture>
+          <source
+            srcset={maintainerrLogoLight.src}
+            media="(prefers-color-scheme: light)"
+          />
+          <img
+            src={maintainerrLogo.src}
+            alt=""
+            width="340"
+            height="100"
+            class="w-[150px]"
+          />
+        </picture>
+      </a>
       <button
+        type="button"
         data-dropdown-toggle="mobile-menu"
         aria-label="Menu"
-        class="text-white md:hidden"
+        class="text-fg md:hidden"
         aria-controls="mobile-menu"
         aria-expanded="false"
       >
@@ -44,46 +69,101 @@ import '../styles/global.css'
           ></path>
         </svg>
       </button>
-
-      <div class="hidden md:flex">
-        <a
-          href="https://docs.maintainerr.info"
-          class="text-white hover:text-amber-500 px-4 font-semibold"
+      <div class="hidden md:flex md:items-center">
+        <button
+          type="button"
+          data-dropdown-toggle="docs-menu"
+          aria-controls="docs-menu"
+          aria-expanded="false"
+          class="flex items-center gap-1 px-4 font-semibold text-fg hover:text-link"
         >
           Documentation
-        </a>
-        <a
-          class="text-white hover:text-amber-500 px-4 font-semibold"
-          href="https://features.maintainerr.info/?view=most-wanted"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Feature Requests
-        </a>
-        <a
-          class="text-white hover:text-amber-500 px-4 font-semibold"
-          href="https://discord.maintainerr.info"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Discord
-        </a>
-        <a
-          class="text-white hover:text-amber-500 px-4 font-semibold"
-          href="https://github.com/maintainerr/maintainerr"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-4 w-4"
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"
+            ></path>
+          </svg>
+        </button>
+        {otherLinks.map((link) => (
+          <a
+            class="px-4 font-semibold text-fg hover:text-link"
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {link.label}
+          </a>
+        ))}
       </div>
     </div>
   </div>
 </nav>
 
+<!-- Desktop Documentation dropdown -->
+<div
+  id="docs-menu"
+  class="hidden z-50 w-64 rounded-lg border border-line bg-bar shadow-2xl"
+>
+  <ul class="py-2">
+    {docLinks.map((link) => (
+      <li>
+        <a
+          class="block px-4 py-2 font-semibold text-fg hover:bg-fg/5 hover:text-link"
+          href={link.href}
+        >
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<!-- Mobile dropdown -->
+<div id="mobile-menu" class="hidden z-50 w-64 mt-4 px-2">
+  <ul class="flex flex-col divide-y divide-line rounded-lg border border-line bg-bar shadow-2xl">
+    <li class="py-2">
+      <p class="px-6 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-muted">
+        Documentation
+      </p>
+      <ul>
+        {docLinks.map((link) => (
+          <li>
+            <a
+              class="block px-6 py-2 font-semibold text-fg hover:bg-fg/5 hover:text-link"
+              href={link.href}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </li>
+    {otherLinks.map((link) => (
+      <li>
+        <a
+          class="block px-6 py-4 text-lg font-semibold text-fg hover:bg-fg/5 hover:text-link"
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
 <script>
   // Transparent over the hero so the background image isn't covered; fade in
-  // the zinc-800/40 bar only once scrolled into the content. Driven by an
+  // the bar only once scrolled into the content. Driven by an
   // IntersectionObserver (fires once per crossing) rather than the scroll
   // event, so a fast fling to the top doesn't flicker around the threshold.
   // No backdrop-blur: re-blurring every scroll frame caused noticeable jank.
@@ -92,71 +172,24 @@ import '../styles/global.css'
   if (nav && sentinel) {
     const io = new IntersectionObserver(
       ([entry]) => {
-        nav.classList.toggle('bg-zinc-800/95', !entry.isIntersecting)
+        nav.classList.toggle('bg-bar', !entry.isIntersecting)
       },
       { threshold: 0 },
     )
     io.observe(sentinel)
   }
-
-  // Flowbite toggles the dropdown's `hidden` class but never the button's
+  // Flowbite toggles each dropdown's `hidden` class but never the button's
   // aria-expanded, so mirror the state for screen readers.
-  const menuToggle = document.querySelector(
-    '[data-dropdown-toggle="mobile-menu"]',
-  )
-  const mobileMenu = document.getElementById('mobile-menu')
-  if (menuToggle && mobileMenu) {
+  for (const toggle of document.querySelectorAll('[data-dropdown-toggle]')) {
+    const menu = document.getElementById(
+      toggle.getAttribute('data-dropdown-toggle') ?? '',
+    )
+    if (!menu) continue
     new MutationObserver(() => {
-      menuToggle.setAttribute(
+      toggle.setAttribute(
         'aria-expanded',
-        String(!mobileMenu.classList.contains('hidden')),
+        String(!menu.classList.contains('hidden')),
       )
-    }).observe(mobileMenu, { attributes: true, attributeFilter: ['class'] })
+    }).observe(menu, { attributes: true, attributeFilter: ['class'] })
   }
 </script>
-
-<!-- Mobile dropdown -->
-<div id="mobile-menu" class="hidden z-50 w-64 mt-4 px-2">
-  <ul class="flex flex-col divide-y divide-zinc-600 bg-gradient-to-br from-zinc-800 to-zinc-700 rounded-lg shadow-2xl backdrop-blur-md">
-    <li>
-      <a
-        class="block px-6 py-4 text-white text-lg font-semibold hover:text-amber-400 hover:bg-zinc-700 transition-colors"
-        href="https://docs.maintainerr.info"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Documentation
-      </a>
-    </li>
-    <li>
-      <a
-        class="block px-6 py-4 text-white text-lg font-semibold hover:text-amber-400 hover:bg-zinc-700 transition-colors"
-        href="https://features.maintainerr.info/?view=most-wanted"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Feature Requests
-      </a>
-    </li>
-    <li>
-      <a
-        class="block px-6 py-4 text-white text-lg font-semibold hover:text-amber-400 hover:bg-zinc-700 transition-colors"
-        href="https://discord.maintainerr.info"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Discord
-      </a>
-    </li>
-    <li>
-      <a
-        class="block px-6 py-4 text-white text-lg font-semibold hover:text-amber-400 hover:bg-zinc-700 transition-colors"
-        href="https://github.com/maintainerr/maintainerr"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        GitHub
-      </a>
-    </li>
-  </ul>
-</div>

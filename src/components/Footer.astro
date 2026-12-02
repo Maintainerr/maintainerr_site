@@ -1,27 +1,9 @@
 ---
 import { Icon } from 'astro-icon/components'
-import { contentPages } from '../content'
-
-const path = Astro.url.pathname
-const here = path.endsWith('/') ? path : `${path}/`
 ---
 
-<nav
-  aria-label="Media server pages and guides"
-  class="flex flex-wrap justify-center gap-x-6 gap-y-2 px-6 mb-4 text-sm md:text-base text-zinc-300"
->
-  {contentPages.map((page) => (
-    <a
-      href={page.href}
-      aria-current={page.href === here ? 'page' : undefined}
-      class="underline hover:text-amber-500"
-    >
-      {page.short}
-    </a>
-  ))}
-</nav>
-<div class="flex flex-col justify-center md:flex-row md:mb-4">
-  <div class="mx-6 mb-2 md:mb-0 text-zinc-300 text-sm md:text-base flex items-center justify-center">
+<footer class="flex flex-col justify-center md:flex-row md:mb-4">
+  <div class="mx-6 mb-2 md:mb-0 text-fg-soft text-sm md:text-base flex items-center justify-center">
     <Icon name="regular/copyright" />
     <style>
       [data-icon='regular/copyright'] {
@@ -29,7 +11,7 @@ const here = path.endsWith('/') ? path : `${path}/`
       }
     </style>
     2026 Maintainerr. All rights reserved.
-    <a href="/privacy/" class="ml-3 underline hover:text-amber-500">
+    <a href="/privacy/" class="ml-3 underline hover:text-link">
       Privacy
     </a>
   </div>
@@ -40,7 +22,7 @@ const here = path.endsWith('/') ? path : `${path}/`
       target="_blank"
       rel="noopener noreferrer"
     >
-      <Icon name="brands/github" class="text-zinc-300" />
+      <Icon name="brands/github" class="text-fg-soft" />
     </a>
     <a
       href="https://discord.maintainerr.info"
@@ -48,7 +30,7 @@ const here = path.endsWith('/') ? path : `${path}/`
       target="_blank"
       rel="noopener noreferrer"
     >
-      <Icon name="brands/discord" class="text-zinc-300" />
+      <Icon name="brands/discord" class="text-fg-soft" />
     </a>
     <a
       href="https://hub.docker.com/r/maintainerr/maintainerr"
@@ -56,7 +38,7 @@ const here = path.endsWith('/') ? path : `${path}/`
       target="_blank"
       rel="noopener noreferrer"
     >
-      <Icon name="brands/docker" class="text-zinc-300" />
+      <Icon name="brands/docker" class="text-fg-soft" />
     </a>
     <a
       href="https://fontawesome.com/"
@@ -64,7 +46,7 @@ const here = path.endsWith('/') ? path : `${path}/`
       target="_blank"
       rel="noopener noreferrer"
     >
-      <Icon name="brands/font-awesome" class="text-zinc-300" />
+      <Icon name="brands/font-awesome" class="text-fg-soft" />
     </a>
     <a
       href="https://www.npmjs.com/"
@@ -72,7 +54,7 @@ const here = path.endsWith('/') ? path : `${path}/`
       target="_blank"
       rel="noopener noreferrer"
     >
-      <Icon name="brands/npm" class="text-zinc-300" />
+      <Icon name="brands/npm" class="text-fg-soft" />
     </a>
     <a
       href="https://nodejs.org/en"
@@ -80,7 +62,7 @@ const here = path.endsWith('/') ? path : `${path}/`
       target="_blank"
       rel="noopener noreferrer"
     >
-      <Icon name="brands/node-js" class="text-zinc-300" />
+      <Icon name="brands/node-js" class="text-fg-soft" />
     </a>
     <a
       href="https://www.markdownguide.org/"
@@ -88,7 +70,7 @@ const here = path.endsWith('/') ? path : `${path}/`
       target="_blank"
       rel="noopener noreferrer"
     >
-      <Icon name="brands/markdown" class="text-zinc-300" />
+      <Icon name="brands/markdown" class="text-fg-soft" />
     </a>
   </div>
-</div>
+</footer>

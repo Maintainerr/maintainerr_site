@@ -1,6 +1,6 @@
 ---
 import ContentPage from '../layouts/ContentPage.astro'
-import { pages, text } from '../content'
+import { docsLinks, text } from '../content'
 
 const docs = 'https://docs.maintainerr.info'
 ---
@@ -19,16 +19,11 @@ const docs = 'https://docs.maintainerr.info'
     uses them, or through Plex.
   </p>
   <div class="flex flex-wrap gap-4 mb-2">
-    <a href={pages.plexGuide.href} class={text.button}>
-      Follow the step-by-step guide
-    </a>
-    <a
-      href={`${docs}/installation/`}
-      class={text.button}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+    <a href={`${docs}/installation/`} class={text.button}>
       Install Maintainerr
+    </a>
+    <a href={`${docs}/configuration/#plex`} class={text.button}>
+      Plex setup
     </a>
   </div>
 
@@ -146,11 +141,6 @@ const docs = 'https://docs.maintainerr.info'
       set. The default template writes "Leaving" and the date.
     </li>
   </ul>
-  <p class={text.p}>
-    The home and recommended options, and sorting the collection on the media
-    server, are only available with Plex. Overlays also work with Jellyfin and
-    Emby.
-  </p>
 
   <h2 class={text.h2}>Works with the rest of your Plex setup</h2>
   <div
@@ -232,22 +222,19 @@ const docs = 'https://docs.maintainerr.info'
       open it to the internet.
     </li>
   </ul>
-  <p class={text.p}>Where to go next:</p>
+  <h2 class={text.h2}>Where to go next</h2>
   <ul class={text.ul}>
-    <li>
-      <a href={pages.plexGuide.href} class={text.link}>
-        Follow the guide to deleting unwatched Plex media
-      </a>
-    </li>
-    <li>
-      <a
-        href={`${docs}/configuration/#plex`}
-        class={text.link}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Read the Plex setup in the documentation
-      </a>
-    </li>
+    {docsLinks('plex').map((link) => (
+      <li>
+        <a
+          href={link.href}
+          class={text.link}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {link.label}
+        </a>
+      </li>
+    ))}
   </ul>
 </ContentPage>

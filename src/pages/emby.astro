@@ -1,6 +1,6 @@
 ---
 import ContentPage from '../layouts/ContentPage.astro'
-import { pages, text } from '../content'
+import { docsLinks, text } from '../content'
 
 const docs = 'https://docs.maintainerr.info'
 ---
@@ -11,27 +11,18 @@ const docs = 'https://docs.maintainerr.info'
 >
   <h1 class={text.h1}>Clean up your Emby library automatically</h1>
   <p class={text.lead}>
-    Maintainerr is a free, open-source app you host yourself. You point it at
-    your Emby server and describe with rules what should go. It gathers the
-    matching movies and shows in a collection, waits the number of days you
-    choose, and then deletes them, through Radarr or Sonarr if the rule uses
-    them, or through Emby.
+    Maintainerr is a free, open-source app you run on your own server. It checks
+    your Emby libraries against rules you set, such as "added more than 90 days
+    ago and never watched", and gathers what matches in a collection. Each item
+    stays there for the number of days you choose, so there is still time to
+    watch it. Then Maintainerr deletes it, through Radarr or Sonarr if the rule
+    uses them, or through Emby.
   </p>
   <div class="flex flex-wrap gap-4 mb-2">
-    <a
-      href={`${docs}/installation/`}
-      class={text.button}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+    <a href={`${docs}/installation/`} class={text.button}>
       Install Maintainerr
     </a>
-    <a
-      href={`${docs}/configuration/#emby`}
-      class={text.button}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+    <a href={`${docs}/configuration/#emby`} class={text.button}>
       Emby setup
     </a>
   </div>
@@ -47,31 +38,40 @@ const docs = 'https://docs.maintainerr.info'
       Emby's cloud service instead of your server.
     </li>
     <li>
-      Emby rules offer the same values as Jellyfin rules: when an item was
-      added, who watched it and when, when it was last played, even if the play
-      stopped early, favorites, tags, ratings and more.
+      You write rules from what Emby records about each item: when it was added,
+      who watched it and when, when it was last played, even if the play stopped
+      early, how often playback was started, and its favorites, tags and
+      ratings.
     </li>
     <li>
-      By default, the rules run every 8 hours and the matches go into a
-      collection, which also appears in Emby. Every 12 hours, by default,
-      Maintainerr deletes or unmonitors the items whose days are up.
+      By default, Maintainerr runs the rules every 8 hours and puts the matches
+      in a collection, which also appears in Emby. Anything that stops matching,
+      for example because someone watched it, leaves the collection on the next
+      run.
     </li>
     <li>
-      Deleting goes through the Radarr or Sonarr server the rule names, or
-      through Emby when it names none or that server does not track the item.
-      Emby then removes the item's own folder with its subtitles and extras.
-      Where several movies share one folder, it removes only the file.
+      By default every 12 hours, it deletes or unmonitors, as the rule's action
+      says, the items that have been in the collection for the number of days
+      you set. Deleting goes through the Radarr or Sonarr server the rule names,
+      or through Emby when the rule names none or that server does not track the
+      item. Emby then removes the item's own folder with its subtitles and
+      extras. Where several movies share one folder, it removes only the file.
     </li>
   </ol>
   <p class={text.p}>
-    Rule runs never delete anything. An item only becomes eligible for deletion
-    or unmonitoring once its days are up, and new rules default to 30 days.
-    Something the collection run sees playing when it starts waits for the next
-    run, and a view takes an item out of the collection at the next successful
-    rule run.
+    Running rules never deletes anything. An item only becomes eligible for
+    deletion or unmonitoring once its days in the collection are up, and new
+    rules default to 30 days. Something the collection run sees playing when it
+    starts waits for the next run, and a view takes an item out of the
+    collection at the next successful rule run. Both schedules can be changed
+    under Settings, Jobs.
   </p>
 
   <h2 class={text.h2}>Rules to start with</h2>
+  <p class={text.p}>
+    Each rule compares a value from Emby, or from an app you connect, with a
+    value you enter or with another value. Some common ones:
+  </p>
   <ul class={text.ul}>
     <li>
       <span class={text.label}>
@@ -89,6 +89,10 @@ const docs = 'https://docs.maintainerr.info'
       <code class={text.code}>Newest episode view date</code> Before 365 days.
     </li>
     <li>
+      <span class={text.label}>Movies nobody has marked as a favorite:</span>
+      <code class={text.code}>Favorited by (username)</code> Count Equals 0.
+    </li>
+    <li>
       <span class={text.label}>Leave out what you tag keep in Emby:</span>
       end the rule with a new section, Section Operator AND, and{' '}
       <code class={text.code}>Tags</code> Not Contains (Exact list match) keep.
@@ -99,6 +103,15 @@ const docs = 'https://docs.maintainerr.info'
   <p class={text.p}>
     The{' '}
     <a
+      href={`${docs}/rules/`}
+      class={text.link}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      rules documentation
+    </a>{' '}
+    explains how rules and sections combine, and the{' '}
+    <a
       href={`${docs}/glossary/`}
       class={text.link}
       target="_blank"
@@ -106,39 +119,82 @@ const docs = 'https://docs.maintainerr.info'
     >
       glossary
     </a>{' '}
-    lists every value you can use.
+    lists every value.
   </p>
 
-  <h2 class={text.h2}>Watch data and requests</h2>
-  <p class={text.p}>
-    Tracearr, version 2.7.0 or later, works with Emby and adds its watch history
-    to rules, counting the plays it recorded after you connected it. Tautulli
-    works only with Plex and Streamystats only with Jellyfin, so neither is
-    available with Emby.
-  </p>
-  <p class={text.p}>
-    Seerr and Ombi work with Emby as with any media server. Rules can use their
-    requests, and a rule can delete the request when it deletes the media, with
-    Force delete Seerr request (which needs CSRF protection turned off in Seerr)
-    or Force delete Ombi request. Seerr watchlists can be used in rules too.
-  </p>
-
-  <h2 class={text.h2}>What is different from Plex</h2>
+  <h2 class={text.h2}>Show people what is leaving</h2>
   <ul class={text.ul}>
     <li>
-      Show on home and Show on library recommended are Plex-only options. So is
-      sorting a collection on the media server, because Emby has no safe way to
-      reorder a collection.
+      The collection appears with your other Emby collections. It is not tied to
+      one library, so you can add items from any library to it by hand, and rule
+      groups for movies and shows can share one custom collection.
     </li>
     <li>
-      Emby collections are not tied to one library, so you can add items from
-      any library to a Maintainerr collection by hand.
+      <span class={text.label}>Overlays</span> draw the date or the days left on
+      the posters of a collection whose action deletes files and that has a wait
+      set. The default template writes "Leaving" and the date.
     </li>
     <li>
-      Overlays work with Emby, on the posters of a collection whose action
-      deletes files and that has a wait set.
+      <span class={text.label}>Custom collection poster</span>: upload your own
+      artwork for the collection, and Maintainerr pushes it to Emby.
     </li>
   </ul>
+
+  <h2 class={text.h2}>Works with the rest of your Emby setup</h2>
+  <div
+    class={text.scroll}
+    tabindex="0"
+    role="region"
+    aria-label="Apps Maintainerr works with"
+  >
+    <table class={text.table}>
+      <thead>
+        <tr>
+          <th scope="col" class={text.th}>
+            App
+          </th>
+          <th scope="col" class={text.th}>
+            What Maintainerr does with it
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class={text.td}>Radarr and Sonarr</td>
+          <td class={text.td}>
+            Pick a server and its action in a rule to delete or unmonitor
+            through it. With Add import list exclusions on, import lists do not
+            add removed media back.
+          </td>
+        </tr>
+        <tr>
+          <td class={text.td}>Tracearr</td>
+          <td class={text.td}>
+            Adds the plays Tracearr recorded after you connected it to Emby.
+            Needs Tracearr 2.7.0 or later.
+          </td>
+        </tr>
+        <tr>
+          <td class={text.td}>Seerr and Ombi</td>
+          <td class={text.td}>
+            Rules on requests and Seerr watchlists. After a delete, Seerr's own
+            availability sync updates the media's availability, or Force delete
+            Seerr request deletes it (with CSRF protection turned off in Seerr).
+            Force delete Ombi request deletes the Ombi request.
+          </td>
+        </tr>
+        <tr>
+          <td class={text.td}>qBittorrent and Transmission</td>
+          <td class={text.td}>
+            When a rule deletes a movie's files through Radarr, or a whole show
+            through Sonarr, Maintainerr removes the matching download once the
+            client's seeding goal is met, or its own fallback when the client
+            sets none. This is best effort.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
   <h2 class={text.h2}>Before you start</h2>
   <ul class={text.ul}>
@@ -156,14 +212,20 @@ const docs = 'https://docs.maintainerr.info'
       open it to the internet.
     </li>
   </ul>
-  <p class={text.p}>
-    The{' '}
-    <a href={pages.plexGuide.href} class={text.link}>
-      step-by-step guide
-    </a>{' '}
-    is written for Plex, and works for Emby with a few swaps: connect Emby in
-    step 2, pick values that start with Emby instead of Plex, such as Emby -
-    Date added, choose Emby action to delete without Radarr or Sonarr, and skip
-    Show on Plex home.
-  </p>
+
+  <h2 class={text.h2}>Where to go next</h2>
+  <ul class={text.ul}>
+    {docsLinks('emby').map((link) => (
+      <li>
+        <a
+          href={link.href}
+          class={text.link}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
 </ContentPage>
