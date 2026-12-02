@@ -3,37 +3,22 @@ interface Props {
   title?: string
   description?: string
   image?: string
+  imageAlt?: string
+  // Page-specific structured data; only the home page describes the product.
+  jsonLd?: Record<string, unknown>
 }
 
 const {
-  title = 'Automatically clean up unwatched Plex, Jellyfin & Emby media',
-  description = 'Maintainerr is a free, self-hosted tool that finds and removes unwatched or unwanted movies and shows from Plex, Jellyfin, and Emby using powerful, customizable rules.',
+  title = 'Maintainerr: clean up unwatched Plex, Jellyfin & Emby media',
+  description = 'Maintainerr is a free, open-source, self-hosted tool that removes unwatched or unwanted movies and shows from Plex, Jellyfin, and Emby using customizable rules.',
   image = '/og-image.png',
+  imageAlt = 'Maintainerr: clean up your Plex, Jellyfin, and Emby library automatically',
+  jsonLd,
 } = Astro.props
 
 const site = Astro.site ?? new URL('https://maintainerr.info')
 const canonical = new URL(Astro.url.pathname, site).href
 const imageUrl = new URL(image, site).href
-
-const softwareLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Maintainerr',
-  applicationCategory: 'MultimediaApplication',
-  operatingSystem: 'Docker, Linux, Windows, macOS',
-  description,
-  url: site.href,
-  image: imageUrl,
-  softwareHelp: 'https://docs.maintainerr.info',
-  license: 'https://github.com/Maintainerr/Maintainerr/blob/main/LICENSE',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-}
-const siteLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Maintainerr',
-  url: site.href,
-}
 ---
 
 <!doctype html>
@@ -48,6 +33,8 @@ const siteLd = {
     <meta name="theme-color" content="#f59e0b" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -58,23 +45,22 @@ const siteLd = {
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
-    <script
-      is:inline
-      type="application/ld+json"
-      set:html={JSON.stringify(softwareLd)}
-    ></script>
-    <script
-      is:inline
-      type="application/ld+json"
-      set:html={JSON.stringify(siteLd)}
-    ></script>
+    {jsonLd && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd)}
+      />
+    )}
   </head>
   <body class="m-0 w-full h-full">
     <div class="relative min-h-screen w-full">
@@ -82,9 +68,13 @@ const siteLd = {
     </div>
     <script>
       // Self-hosted + bundled by Vite, deferred as an ES module (no
-      // third-party CDN round-trip). initFlowbite() wires up the carousel.
-      import { initFlowbite } from 'flowbite'
-      initFlowbite()
+      // third-party CDN round-trip). The pages use only the carousel and the
+      // mobile menu dropdown. Importing the components directly keeps the rest
+      // of Flowbite (and its load-time init of every component) out of the bundle.
+      import { initCarousels } from 'flowbite/lib/esm/components/carousel'
+      import { initDropdowns } from 'flowbite/lib/esm/components/dropdown'
+      initCarousels()
+      initDropdowns()
     </script>
   </body>
 </html>
