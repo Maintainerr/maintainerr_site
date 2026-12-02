@@ -47,61 +47,63 @@ const otherLinks = [
           />
         </picture>
       </a>
-      <button
-        type="button"
-        data-dropdown-toggle="mobile-menu"
-        aria-label="Menu"
-        class="text-fg md:hidden"
-        aria-controls="mobile-menu"
-        aria-expanded="false"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-5 w-5"
-          aria-hidden="true"
-          viewBox="0 0 20 20"
-          fill="currentColor"
+      <div class="md:hidden">
+        <button
+          type="button"
+          data-dropdown-toggle="mobile-menu"
+          aria-label="Menu"
+          class="text-fg"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
         >
-          <path
-            fill-rule="evenodd"
-            d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
-            clip-rule="evenodd"
-          ></path>
-        </svg>
-      </button>
-      <!-- Each menu follows its button, so Tab reaches its links next. -->
-      <div id="mobile-menu" class="hidden z-50 w-64 mt-4 px-2">
-        <ul class="flex flex-col divide-y divide-line rounded-lg border border-line bg-bar shadow-2xl">
-          <li class="py-2">
-            <p class="px-6 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-muted">
-              Documentation
-            </p>
-            <ul>
-              {docLinks.map((link) => (
-                <li>
-                  <a
-                    class="block px-6 py-2 font-semibold text-fg hover:bg-fg/5 hover:text-link"
-                    href={link.href}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </li>
-          {otherLinks.map((link) => (
-            <li>
-              <a
-                class="block px-6 py-4 text-lg font-semibold text-fg hover:bg-fg/5 hover:text-link"
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {link.label}
-              </a>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+              clip-rule="evenodd"
+            ></path>
+          </svg>
+        </button>
+        <!-- Each menu follows its button, so Tab reaches its links next. -->
+        <div id="mobile-menu" class="hidden z-50 w-64 mt-4 px-2">
+          <ul class="flex flex-col divide-y divide-line rounded-lg border border-line bg-bar shadow-2xl">
+            <li class="py-2">
+              <p class="px-6 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-muted">
+                Documentation
+              </p>
+              <ul>
+                {docLinks.map((link) => (
+                  <li>
+                    <a
+                      class="block px-6 py-2 font-semibold text-fg hover:bg-fg/5 hover:text-link"
+                      href={link.href}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </li>
-          ))}
-        </ul>
+            {otherLinks.map((link) => (
+              <li>
+                <a
+                  class="block px-6 py-4 text-lg font-semibold text-fg hover:bg-fg/5 hover:text-link"
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <div class="hidden md:flex md:items-center">
         <button
@@ -190,11 +192,25 @@ const otherLinks = [
         String(!menu.classList.contains('hidden')),
       )
     }).observe(menu, { attributes: true, attributeFilter: ['class'] })
-    // Flowbite has no Escape handling: close the menu and return focus.
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || menu.classList.contains('hidden')) return
-      toggle.click()
-      toggle.focus()
-    })
+    // Flowbite has neither: Escape inside a menu closes it and returns focus
+    // to its button, and focus leaving the button and menu closes it.
+    const close = () => {
+      if (!menu.classList.contains('hidden')) toggle.click()
+    }
+    for (const part of [toggle, menu]) {
+      part.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || menu.classList.contains('hidden')) return
+        close()
+        toggle.focus()
+      })
+      part.addEventListener('focusout', (event) => {
+        const next = event.relatedTarget
+        const inside =
+          next instanceof Node && (toggle.contains(next) || menu.contains(next))
+        if (!inside) close()
+      })
+    }
+    // Only one of the two menus exists at each width.
+    matchMedia('(min-width: 768px)').addEventListener('change', close)
   }
 </script>
