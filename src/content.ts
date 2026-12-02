@@ -7,13 +7,13 @@ export const pages = {
     short: 'Plex',
     title: 'Clean up your Plex library automatically - Maintainerr',
     description:
-      'Remove the Plex movies and shows nobody watches, after a wait you choose and with a Leaving soon row on Plex home. Two popular rules to import as YAML.',
+      'Remove the Plex movies and shows nobody watches, after a wait you choose, and show what is leaving on Plex home. Two popular rules to import as YAML.',
     lead: 'Sign in with your Plex admin account and pick your server. Maintainerr puts what your rules match in a collection, and deletes each item once it has been there for the days you choose.',
     uses: [
       'Who watched what and when, the date added, ratings, and the labels, collections, playlists and watchlists an item is in.',
-      'The collection shows up in Plex. It can sit on everyone\'s home screen as a "Leaving soon" row, and posters can show the date an item leaves.',
+      "The collection shows up in Plex and can be a row on everyone's home screen, so people see what is leaving. Posters can show the date an item leaves.",
       'Tautulli or Tracearr can add more watch history.',
-      'Deletes go through Radarr or Sonarr when the rule names one, otherwise through Plex.',
+      'Deletes go through the Radarr or Sonarr server the rule names, or through Plex when it names none or that server does not have the item.',
     ],
   },
   jellyfin: {
@@ -28,7 +28,7 @@ export const pages = {
       'Who watched what and when, including plays that stopped early, the date added, favorites, tags and ratings.',
       'The collection shows up in Jellyfin, and posters can show the date an item leaves.',
       'Streamystats or Tracearr can add more watch history, and Streamystats adds watchlists.',
-      "Deletes go through Radarr or Sonarr when the rule names one, otherwise through Jellyfin, which removes the item's folder with its subtitles and extras.",
+      "Deletes go through the Radarr or Sonarr server the rule names, or through Jellyfin when it names none or that server does not have the item. Jellyfin then removes the item's folder with its subtitles and extras, or only the file when movies share a folder.",
     ],
   },
   emby: {
@@ -43,7 +43,7 @@ export const pages = {
       'Who watched what and when, including plays that stopped early, the date added, favorites, tags and ratings.',
       'The collection shows up in Emby, and posters can show the date an item leaves.',
       'Tracearr can add more watch history.',
-      "Deletes go through Radarr or Sonarr when the rule names one, otherwise through Emby, which removes the item's folder with its subtitles and extras.",
+      "Deletes go through the Radarr or Sonarr server the rule names, or through Emby when it names none or that server does not have the item. Emby then removes the item's folder with its subtitles and extras, or only the file when movies share a folder.",
     ],
   },
 }
@@ -65,19 +65,19 @@ export const starterRules = [
       'The person who requested it in Seerr has watched it, and it was downloaded more than 30 days ago.',
       'It was requested in Seerr and downloaded more than 60 days ago.',
       'It was last watched more than a year ago.',
-      'Nobody has watched it, and it was added more than two years ago.',
+      'Nobody has finished watching it, and it was added more than two years ago.',
     ],
     caption:
       'The first of its four sections in the rule editor. Import is at the top right.',
   },
   {
     slug: 'old-low-rated',
-    title: 'Old movies nobody liked or watched',
+    title: 'Old unwatched movies with low ratings',
     needs: '',
     intro: 'A movie goes into the collection when all of these are true:',
     conditions: [
       'It was added more than three years ago.',
-      'Nobody has watched it.',
+      'Nobody has finished watching it.',
       'Audiences rate it under 5 out of 10.',
       'Critics rate it under 5 out of 10.',
     ],

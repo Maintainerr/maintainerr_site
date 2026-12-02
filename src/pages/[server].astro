@@ -59,17 +59,20 @@ const rules = starterRules.map((rule) => {
   <ol class={text.ol}>
     <li>In Maintainerr, open Rules and click New Rule.</li>
     <li>
-      Pick a movie library and an action, such as Delete. Take action after days
-      starts at 30.
+      Name it, pick a movie library, and set the action to Do nothing for now.
     </li>
     <li>
       Under Rules, click Import, paste the YAML or upload the file, and click
       Import. Then click Save.
     </li>
     <li>
-      Click Run Rules and open the rule's collection to see what it found.
-      Nothing is deleted before an item has been in the collection for the days
-      you set, and you can remove anything you want to keep.
+      Click Run Rules and open the rule's collection to see what it found. To
+      keep an item, click Exclude on its card.
+    </li>
+    <li>
+      When the list looks right, edit the rule and pick Delete. An item is
+      deleted once it has been in the collection for the days you set, 30 by
+      default, counted from when it joined.
     </li>
   </ol>
 
@@ -107,16 +110,17 @@ const rules = starterRules.map((rule) => {
         <figcaption class="mt-2 text-sm text-muted">{rule.caption}</figcaption>
       </figure>
       <div class="flex flex-wrap gap-3">
-        <button
-          type="button"
-          data-copy={`${rule.file}-yaml`}
-          class={text.buttonSmall}
-        >
+        <button type="button" data-copy={rule.file} class={text.buttonSmall}>
           Copy YAML
         </button>
         <a href={`/rules/${rule.file}.yaml`} download class={text.buttonSmall}>
           Download YAML
         </a>
+        <span
+          id={`${rule.file}-status`}
+          role="status"
+          class="self-center text-sm text-muted"
+        />
       </div>
       <details class="mt-3">
         <summary class="cursor-pointer font-semibold text-fg hover:text-link">
@@ -145,21 +149,25 @@ const rules = starterRules.map((rule) => {
 </ContentPage>
 
 <script>
-  // Copies a rule's YAML for pasting into the app's Import dialog.
+  // Copies a rule's YAML for pasting into the app's Import dialog. The result
+  // goes to a status region, so screen readers announce it too.
   for (const button of document.querySelectorAll<HTMLButtonElement>(
     '[data-copy]',
   )) {
-    const label = button.textContent
+    const file = button.dataset.copy
+    const status = document.getElementById(`${file}-status`)
+    let timer: ReturnType<typeof setTimeout> | undefined
     button.addEventListener('click', async () => {
-      const id = button.dataset.copy ?? ''
-      const yaml = document.getElementById(id)?.textContent ?? ''
+      const yaml = document.getElementById(`${file}-yaml`)?.textContent ?? ''
+      if (!status) return
       try {
         await navigator.clipboard.writeText(yaml)
-        button.textContent = 'Copied'
+        status.textContent = 'Copied.'
       } catch {
-        button.textContent = 'Copy failed'
+        status.textContent = 'Could not copy. Use Download YAML instead.'
       }
-      setTimeout(() => (button.textContent = label), 2000)
+      clearTimeout(timer)
+      timer = setTimeout(() => (status.textContent = ''), 4000)
     })
   }
 </script>
