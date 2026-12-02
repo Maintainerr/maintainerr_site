@@ -193,7 +193,9 @@ const otherLinks = [
       )
     }).observe(menu, { attributes: true, attributeFilter: ['class'] })
     // Flowbite has neither: Escape inside a menu closes it and returns focus
-    // to its button, and focus leaving the button and menu closes it.
+    // to its button, and focus landing outside the button and menu closes
+    // it. focusin rather than focusout: Safari does not focus a clicked link,
+    // so a focusout there would hide the menu before the click lands.
     const close = () => {
       if (!menu.classList.contains('hidden')) toggle.click()
     }
@@ -203,13 +205,16 @@ const otherLinks = [
         close()
         toggle.focus()
       })
-      part.addEventListener('focusout', (event) => {
-        const next = event.relatedTarget
-        const inside =
-          next instanceof Node && (toggle.contains(next) || menu.contains(next))
-        if (!inside) close()
-      })
     }
+    document.addEventListener('focusin', (event) => {
+      const target = event.target
+      if (
+        target instanceof Node &&
+        !toggle.contains(target) &&
+        !menu.contains(target)
+      )
+        close()
+    })
     // Only one of the two menus exists at each width.
     matchMedia('(min-width: 768px)').addEventListener('change', close)
   }
