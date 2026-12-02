@@ -6,7 +6,7 @@ import Rules from '../assets/screenshots/Rules.png'
 import Collections from '../assets/screenshots/Collections.png'
 import Ruleconfig from '../assets/screenshots/Ruleconfig.png'
 import Rulesetup from '../assets/screenshots/Rulesetup.png'
-import Settings from '../assets/screenshots/Settings.png'
+import Services from '../assets/screenshots/Services.png'
 import Overlays from '../assets/screenshots/Overlays.png'
 import OverlayShowcase from '../assets/screenshots/OverlayShowcase.png'
 import StorageMetrics from '../assets/screenshots/StorageMetrics.png'
@@ -30,6 +30,11 @@ const integrations = [
     `<a href="${href}" style="color:#f59e0b;text-decoration:underline" target="_blank" rel="noopener noreferrer">${name}</a>`,
 )
 const integrationLinks = `${integrations.slice(0, -1).join(', ')}, and ${integrations.at(-1)}`
+const screenshotCredit =
+  'Screenshots from Maintainerr 3.33.0 with a demo library of ' +
+  '<a href="https://studio.blender.org" class="underline" target="_blank" rel="noopener noreferrer">Blender Studio</a> ' +
+  'open movies (CC BY) and the series Pioneer One (CC BY-NC-SA). ' +
+  'The overlay examples add Maintainerr overlays to the posters.'
 ---
 
 <div class="py-[4rem]">
@@ -57,7 +62,7 @@ const integrationLinks = `${integrations.slice(0, -1).join(', ')}, and ${integra
           <div class="hidden duration-500 ease-linear" data-carousel-item>
             <Image
               src={Collections}
-              alt="Collections overview screenshot"
+              alt="Maintainerr collections page with four rule-based collections"
               class="absolute block w-full md:h-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
               width={1280}
               height={800}
@@ -68,7 +73,7 @@ const integrationLinks = `${integrations.slice(0, -1).join(', ')}, and ${integra
           <div class="hidden duration-500 ease-linear" data-carousel-item>
             <Image
               src={CollectionInfo}
-              alt="Collection detail screenshot"
+              alt="Collection detail with the days left before each movie is removed"
               class="absolute block w-full md:h-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
               width={1280}
               height={800}
@@ -79,7 +84,7 @@ const integrationLinks = `${integrations.slice(0, -1).join(', ')}, and ${integra
           <div class="hidden duration-500 ease-linear" data-carousel-item>
             <Image
               src={Rules}
-              alt="Rules list screenshot"
+              alt="Rules page with four rule groups"
               class="absolute block w-full md:h-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
               width={1280}
               height={800}
@@ -90,7 +95,7 @@ const integrationLinks = `${integrations.slice(0, -1).join(', ')}, and ${integra
           <div class="hidden duration-500 ease-linear" data-carousel-item>
             <Image
               src={Ruleconfig}
-              alt="Rule configuration screenshot"
+              alt="Rule group settings for the Unwatched 90 days collection"
               class="absolute block w-full md:h-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
               width={1280}
               height={800}
@@ -101,7 +106,7 @@ const integrationLinks = `${integrations.slice(0, -1).join(', ')}, and ${integra
           <div class="hidden duration-500 ease-linear" data-carousel-item>
             <Image
               src={Rulesetup}
-              alt="Rule setup screenshot"
+              alt="Rule builder with two sections of conditions"
               class="absolute block w-full md:h-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
               width={1280}
               height={800}
@@ -112,7 +117,7 @@ const integrationLinks = `${integrations.slice(0, -1).join(', ')}, and ${integra
           <div class="hidden duration-500 ease-linear" data-carousel-item>
             <Image
               src={Overlays}
-              alt="Overlay template editor screenshot"
+              alt="Overlay editor with the Classic Pill template on a poster"
               class="absolute block w-full md:h-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
               width={1280}
               height={800}
@@ -123,7 +128,7 @@ const integrationLinks = `${integrations.slice(0, -1).join(', ')}, and ${integra
           <div class="hidden duration-500 ease-linear" data-carousel-item>
             <Image
               src={OverlayShowcase}
-              alt="Leaving soon poster overlay examples"
+              alt="Nine posters with Leaving soon overlays in different designs"
               class="absolute block w-full md:h-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
               width={1280}
               height={800}
@@ -134,7 +139,7 @@ const integrationLinks = `${integrations.slice(0, -1).join(', ')}, and ${integra
           <div class="hidden duration-500 ease-linear" data-carousel-item>
             <Image
               src={StorageMetrics}
-              alt="Storage metrics screenshot"
+              alt="Storage metrics with disk usage and reclaimable space"
               class="absolute block w-full md:h-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
               width={1280}
               height={800}
@@ -145,7 +150,7 @@ const integrationLinks = `${integrations.slice(0, -1).join(', ')}, and ${integra
           <div class="hidden duration-500 ease-linear" data-carousel-item>
             <Image
               src={Calendar}
-              alt="Deletion calendar screenshot"
+              alt="Calendar of scheduled delete and unmonitor actions"
               class="absolute block w-full md:h-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
               width={1280}
               height={800}
@@ -155,8 +160,8 @@ const integrationLinks = `${integrations.slice(0, -1).join(', ')}, and ${integra
           </div>
           <div class="hidden duration-500 ease-linear" data-carousel-item>
             <Image
-              src={Settings}
-              alt="Settings screenshot"
+              src={Services}
+              alt="Services page with Plex and Seerr configured and one Radarr and one Sonarr server"
               class="absolute block w-full md:h-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
               width={1280}
               height={800}
@@ -166,6 +171,7 @@ const integrationLinks = `${integrations.slice(0, -1).join(', ')}, and ${integra
           </div>
         </div>
       </div>
+      <p class="mt-3 text-xs text-stone-500" set:html={screenshotCredit} />
     </div>
   </div>
 
