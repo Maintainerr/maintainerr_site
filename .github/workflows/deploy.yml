@@ -1,18 +1,12 @@
 name: Deploy to GitHub Pages
 
 on:
-  # Trigger the workflow every time you push to the `main` branch
-  # Using a different branch name? Replace `main` with your branch’s name
   push:
     branches: [main]
-  # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
 
-# Allow this job to clone the repo and create a page deployment
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Serialize deploys so rapid merges (e.g. Dependabot auto-merge) don't race;
 # never cancel an in-progress deploy mid-publish.
@@ -30,12 +24,14 @@ jobs:
         uses: withastro/action@v6
         with:
           node-version: 26
-        # path: . # The root location of your Astro project inside the repository. (optional)
-        # package-manager: pnpm@latest # The Node package manager that should be used to install dependencies and build your site. Automatically detected based on your lockfile. (optional)
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # Only the deploy job publishes, so only it gets the Pages permissions.
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
